@@ -1,0 +1,1970 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_data_import
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: id\n"
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__num_of_conflict
+msgid "# Conflict"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__num_of_data
+#: model:ir.model.fields,field_description:ssi_data_import.field_edit_data_import_row__data_id
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_row__data_id
+msgid "# Data"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_ir_model__data_import_template_count
+msgid "# Data Import Templates"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__name
+msgid "# Document"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__num_of_done
+msgid "# Done"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__num_of_error
+msgid "# Error"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__num_of_ignored
+msgid "# Ignored"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__import_id
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_error__import_id
+msgid "# Import"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__num_of_matched
+msgid "# Matched"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__num_of_multi_match
+msgid "# Multi Match"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__num_of_no_match
+msgid "# No Match"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__num_of_stale
+msgid "# Stale"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_common.py:0
+#, python-format
+msgid ""
+"%(field_label)s: segment '%(segment)s' does not exist on model '%(model)s'."
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_common.py:0
+#, python-format
+msgid ""
+"%(field_label)s: segment '%(segment)s' on model '%(model)s' is not a "
+"relational field, so the path cannot continue further."
+msgstr ""
+
+#. module: ssi_data_import
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_view_form
+msgid ""
+"<strong>Warning:</strong>\n"
+"                    Cancelling this document does\n"
+"                    <strong>not</strong>\n"
+"                    undo changes already applied to Target Model records.\n"
+"                    Data lines already in state\n"
+"                    <strong>Done</strong>\n"
+"                    keep their applied changes even after Cancel."
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_data.py:0
+#, python-format
+msgid "A Required matcher's Column is empty for this row."
+msgstr ""
+
+#. module: ssi_data_import
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_template_view_form
+msgid "Action"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__message_needaction
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:base.automation,name:ssi_data_import.data_import_done
+#: model:ir.actions.server,name:ssi_data_import.data_import_action_recompute_queue_done_result
+msgid "Action Recompute Queue Done Result"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__action_type
+msgid "Action Type"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__action_ids
+msgid "Actions"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__active
+msgid "Active"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__active_approval_ids
+msgid "Active Approvals"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__active_approver_partner_ids
+msgid "Active Partners"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__active_approver_user_ids
+msgid "Active Users"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__activity_ids
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__activity_state
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template_action__m2m_mode__add
+msgid "Add"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:res.groups,name:ssi_data_import.data_import_all_group
+msgid "All"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__allowed_policy_template_ids
+msgid "Allowed Policy Templates"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__approval_template_id
+msgid "Approval Configuration"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__approval_template_id
+msgid "Approval Template"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__approval_ids
+msgid "Approvals"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__approve_ok
+msgid ""
+"Approve policy\n"
+"\n"
+"* If active user can see and execute 'Approve' button"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__approved
+msgid "Approved"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__binding_action_ids
+msgid "Binding Actions"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__file_format__csv
+msgid "CSV / Delimited Text"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__approve_ok
+msgid "Can Approve"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__cancel_ok
+msgid "Can Cancel"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__confirm_ok
+msgid "Can Confirm"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__done_ok
+msgid "Can Finished"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__manual_number_ok
+msgid "Can Input Manual Document Number"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__reject_ok
+msgid "Can Reject"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__restart_ok
+msgid "Can Restart"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__restart_approval_ok
+msgid "Can Restart Approval"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__queue_cancel_ok
+msgid "Can Start Cancel Queue"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__queue_done_ok
+msgid "Can Start Finished Queue"
+msgstr ""
+
+#. module: ssi_data_import
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.edit_data_import_row_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.ignore_data_import_error_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.ignore_data_import_row_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__cancel_reason_id
+msgid "Cancel Reason"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__cancel_ok
+msgid ""
+"Cancel policy\n"
+"\n"
+"* If active user can see and execute 'Cancel' button"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__action_ids
+msgid "Changes applied to the matched (or newly created) Target Model record."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__file_encoding
+msgid "Character encoding of the source file. Ignored for Excel formats."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__quotechar
+msgid ""
+"Character used to quote fields containing special characters. Ignored for "
+"Excel formats."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__no_header
+msgid ""
+"Check if the file does not contain a header row. When checked, use the "
+"column index (0-based) instead of the column name in the Matcher and Action "
+"tabs below."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__code
+msgid "Code"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__column
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_matcher__column
+msgid "Column"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__offset_column
+msgid "Column Offset"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_action__column
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_matcher__column
+msgid ""
+"Column name (or 0-based index when No Header Line is checked on the "
+"Template) read from the source file row."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__company_id
+#: model:res.groups,name:ssi_data_import.data_import_company_group
+msgid "Company"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__company_partner_id
+msgid "Company Partner"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:res.groups,name:ssi_data_import.data_import_company_child_group
+msgid "Company and All Child Companies"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__company_id
+msgid ""
+"Company that own the document\n"
+"\n"
+"* Automatically filled with user's company.\n"
+"  Default company can be changed"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.ui.menu,name:ssi_data_import.menu_data_import_configuration
+msgid "Configuration"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__confirm_ok
+msgid ""
+"Confirm policy\n"
+"\n"
+"* If active user can see and execute 'Confirm' button"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_data__state__conflict
+msgid "Conflict"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__conflict_data_id
+msgid "Conflicting Line"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__on_no_match__create
+msgid "Create Record"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__create_vals_code
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_template_view_form
+msgid "Create Values Code"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__create_uid
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__create_uid
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__create_uid
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__create_uid
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_matcher__create_uid
+#: model:ir.model.fields,field_description:ssi_data_import.field_edit_data_import_row__create_uid
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_error__create_uid
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_row__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__create_date
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__create_date
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__create_date
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__create_date
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_matcher__create_date
+#: model:ir.model.fields,field_description:ssi_data_import.field_edit_data_import_row__create_date
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_error__create_date
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_row__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__data_ids
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__data
+#: model:ir.model.fields,field_description:ssi_data_import.field_edit_data_import_row__data
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_view_form
+msgid "Data"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model,name:ssi_data_import.model_data_import
+#: model:ir.module.category,name:ssi_data_import.data_import_module_category
+#: model:ir.ui.menu,name:ssi_data_import.menu_root_data_import
+msgid "Data Import"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.module.category,name:ssi_data_import.data_import_configurator_module_category
+msgid "Data Import - Configurator"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model,name:ssi_data_import.model_data_import_data
+msgid "Data Import - Data"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.module.category,name:ssi_data_import.data_import_data_ownership_module_category
+msgid "Data Import - Data Ownership"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.module.category,name:ssi_data_import.data_import_workflow_module_category
+msgid "Data Import - Workflow"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model,name:ssi_data_import.model_data_import_template
+#: model:res.groups,name:ssi_data_import.data_import_template_group
+msgid "Data Import Template"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model,name:ssi_data_import.model_data_import_template_action
+msgid "Data Import Template - Action"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model,name:ssi_data_import.model_data_import_template_matcher
+msgid "Data Import Template - Matcher"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_action__template_id
+msgid "Data Import Template this action rule belongs to."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_matcher__template_id
+msgid "Data Import Template this matcher rule belongs to."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__template_id
+msgid ""
+"Data Import Template whose recipe is used to parse Import File: file format,"
+" offsets, and the Target Model below. When this document is created from a "
+"Target Model's Start Import contextual action, the choices are pre-filtered "
+"to Templates targeting that model."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.actions.act_window,name:ssi_data_import.data_import_template_action
+#: model:ir.ui.menu,name:ssi_data_import.data_import_template_menu
+msgid "Data Import Templates"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.actions.act_window,name:ssi_data_import.data_import_action
+#: model:ir.ui.menu,name:ssi_data_import.data_import_menu
+msgid "Data Imports"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__date
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_view_search
+msgid "Date"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__date_format
+msgid "Date Format"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__resolved_date
+msgid "Date and time Resolve last completed on this document."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__date
+msgid "Date of this import document."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__delimiter
+msgid "Delimiter"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_matcher__sequence
+msgid ""
+"Determines the order the matcher rules are combined in and, when several "
+"rules read the same source column, the order they are listed in the tab."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__display_name
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__display_name
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__display_name
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__display_name
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_matcher__display_name
+#: model:ir.model.fields,field_description:ssi_data_import.field_edit_data_import_row__display_name
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_error__display_name
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_row__display_name
+#: model:ir.model.fields,field_description:ssi_data_import.field_ir_model__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_matcher__operator
+msgid ""
+"Domain operator used to compare Field Path against the value resolved by "
+"Value Code."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_data__state__done
+msgid "Done"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__done_ok
+msgid ""
+"Done policy\n"
+"\n"
+"* If active user can see and execute 'Done' button"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_matcher__field_path
+msgid ""
+"Dot-separated path, starting from the Template's Target Model, of the field "
+"compared against Value Code (e.g. 'partner_id.vat'). Free text rather than a"
+" field picker because it must be able to traverse relations that no single "
+"field record represents."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_action__target_path
+msgid ""
+"Dot-separated path, starting from the Template's Target Model, of the record"
+" this rule is ultimately applied to (e.g. 'partner_id' to act on the matched"
+" record's partner instead of the record itself). Free text rather than a "
+"field picker because it must be able to traverse relations that no single "
+"field record represents. Leave empty to act on the matched record directly."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_data__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: ssi_data_import
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_view_form
+msgid "Edit"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_data.py:0
+#, python-format
+msgid "Edit Data"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model,name:ssi_data_import.model_edit_data_import_row
+msgid "Edit Data Import Row"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__file_encoding
+msgid "Encoding"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_data__state__error
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__on_multi_match__error
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__on_no_match__error
+msgid "Error"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__error_message
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_view_form
+msgid "Error Message"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_data__error_message
+msgid "Error details recorded when this line ends up in state Error."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__file_format__xls
+msgid "Excel (.xls)"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__file_format__xlsx
+msgid "Excel (.xlsx)"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_ignore_data_import_error__reason
+msgid "Explanation recorded on every ignored Data line."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_ignore_data_import_row__reason
+msgid "Explanation recorded on the Data line's Ignore Reason."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__field_name
+msgid "Field Name"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_matcher__field_path
+msgid "Field Path"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__delimiter
+msgid "Field delimiter used in the source file. Ignored for Excel formats."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__file_format
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_template_view_form
+msgid "File Format"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__import_file_hash
+msgid "File Hash"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__import_file_name
+msgid "File Name"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__message_channel_ids
+msgid "Followers (Channels)"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__activity_type_icon
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__file_format
+msgid ""
+"Format of the source file to be imported.\n"
+"- CSV / Delimited Text: parsed using Encoding, Delimiter and Text Qualifier below.\n"
+"- Excel (.xlsx): parsed with openpyxl, worksheet chosen with Sheet Selector below.\n"
+"- Excel (.xls): parsed with xlrd, worksheet chosen with Sheet Selector below."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
+
+#. module: ssi_data_import
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_action__m2m_mode
+msgid "How Value Code is applied to Field Name. Used by Many2many Set."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_action__action_type
+msgid ""
+"How this rule is applied to the matched record:\n"
+"- Write Field: writes Value Code to Field Name.\n"
+"- One2many Upsert: creates or updates a line in Field Name, matched by Key Code, with Vals Code.\n"
+"- Many2many Set: adds/removes/replaces Field Name using M2m Mode and Value Code.\n"
+"- Python Code: runs Python Code directly."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__sheet_selector
+msgid ""
+"How to pick the worksheet when File Format is an Excel format. Index picks "
+"the 0-based worksheet position; Name picks the worksheet whose name matches "
+"Sheet Name below. Ignored for CSV / Delimited Text files."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__id
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__id
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__id
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__id
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_matcher__id
+#: model:ir.model.fields,field_description:ssi_data_import.field_edit_data_import_row__id
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_error__id
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_row__id
+#: model:ir.model.fields,field_description:ssi_data_import.field_ir_model__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__activity_exception_icon
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_matcher__required
+msgid ""
+"If checked, a row with an empty value for Column is rejected instead of "
+"being matched with a partial rule."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__message_needaction
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__message_unread
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__message_needaction
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__message_unread
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__message_has_error
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_action__skip_if_empty
+msgid ""
+"If checked, this rule is not applied at all when Column is empty for the "
+"current row, instead of writing an empty value."
+msgstr ""
+
+#. module: ssi_data_import
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_view_form
+msgid "Ignore"
+msgstr ""
+
+#. module: ssi_data_import
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_view_form
+msgid "Ignore All"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import.py:0
+#, python-format
+msgid "Ignore All Problem Lines"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model,name:ssi_data_import.model_ignore_data_import_error
+msgid "Ignore Data Import Error"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model,name:ssi_data_import.model_ignore_data_import_row
+msgid "Ignore Data Import Row"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_data.py:0
+#, python-format
+msgid "Ignore Data Line"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__ignore_reason
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_view_form
+msgid "Ignore Reason"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_data__state__ignored
+msgid "Ignored"
+msgstr ""
+
+#. module: ssi_data_import
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_view_form
+msgid "Import Data"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__import_file
+msgid "Import File"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__binding_action_ids
+msgid ""
+"Import History and Start Import contextual actions bound to Target Model's "
+"Action menu, shared by every active Template targeting the same Target "
+"Model. Kept in sync automatically on create/write/unlink of any Template; "
+"use Target Model's Resync Data Import Binding action (on Settings > "
+"Technical > Database Structure > Models) to repair it after manual "
+"interference (e.g. one of the two actions deleted by hand)."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__sheet_selector__index
+msgid "Index"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__message_is_follower
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_data__preview
+msgid ""
+"JSON object, filled by Resolve, mapping each configured Action's key to its "
+"{'before', 'after'} value pair. Permanent audit trail -- never cleared once "
+"this line reaches Done, since this module writes changes without keeping a "
+"rollback snapshot."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__key_code
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_template_view_form
+msgid "Key Code"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import____last_update
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data____last_update
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template____last_update
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action____last_update
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_matcher____last_update
+#: model:ir.model.fields,field_description:ssi_data_import.field_edit_data_import_row____last_update
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_error____last_update
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_row____last_update
+#: model:ir.model.fields,field_description:ssi_data_import.field_ir_model____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__write_uid
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__write_uid
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__write_uid
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__write_uid
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_matcher__write_uid
+#: model:ir.model.fields,field_description:ssi_data_import.field_edit_data_import_row__write_uid
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_error__write_uid
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_row__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__write_date
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__write_date
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__write_date
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__write_date
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_matcher__write_date
+#: model:ir.model.fields,field_description:ssi_data_import.field_edit_data_import_row__write_date
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_error__write_date
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_row__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ssi_data_import
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_view_form
+msgid "Load Data"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__m2m_mode
+msgid "M2m Mode"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__message_main_attachment_id
+msgid "Main Attachment"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__manual_number_ok
+msgid ""
+"Manual number assignment policy\n"
+"\n"
+"* If active user can edit document number"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template_action__action_type__m2m_set
+msgid "Many2many Set"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__active
+msgid ""
+"Master data status\n"
+"\n"
+"* Inactive data can not be selected when creating new transaction\n"
+"* Transaction with inactive master data can still be viewed\n"
+"* Set master data as inactive if master data no longger needed,\n"
+"but master data already used on transaction"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__code
+msgid ""
+"Master data unique identifier.\n"
+"\n"
+"* Fill with '/' if You do not need unique identifier\n"
+"* Click 'Generate Code' button to automatically assign code.\n"
+"  Sequence template mush be set to perform this action\n"
+"  Only master data with '/' code will be assign automatic code"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_data__state__matched
+msgid "Matched"
+msgstr ""
+
+#. module: ssi_data_import
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_template_view_form
+msgid "Matcher"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__matcher_ids
+msgid "Matchers"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__message_has_error
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__message_ids
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model,name:ssi_data_import.model_ir_model
+msgid "Models"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_data__state__multi_match
+msgid "Multiple Matches"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__name
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__sheet_selector__name
+msgid "Name"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__sheet_name
+msgid ""
+"Name of the worksheet to read when Sheet Selector = Name. Ignored when Sheet"
+" Selector = Index or File Format = CSV."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__need_validation
+msgid "Need Validation"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__activity_summary
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__activity_type_id
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__next_approval_ids
+msgid "Next Approvals"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__no_header
+msgid "No Header Line"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_data__state__no_match
+msgid "No Match"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_data.py:0
+#, python-format
+msgid ""
+"No matching record found; Template is configured to skip rows with no match."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__note
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__note
+msgid "Note"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__num_of_conflict
+msgid "Number of Data lines currently in state Conflict."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__num_of_done
+msgid "Number of Data lines currently in state Done."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__num_of_error
+msgid "Number of Data lines currently in state Error."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__num_of_ignored
+msgid "Number of Data lines currently in state Ignored."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__num_of_matched
+msgid "Number of Data lines currently in state Matched."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__num_of_multi_match
+msgid "Number of Data lines currently in state Multiple Matches."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__num_of_no_match
+msgid "Number of Data lines currently in state No Match."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__num_of_stale
+msgid "Number of Data lines currently in state Stale."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_ir_model__data_import_template_count
+msgid "Number of active Data Import Templates targeting this model."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__offset_column
+msgid "Number of columns to skip from the left before parsing starts."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__message_needaction_counter
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__message_has_error_counter
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__offset_row
+msgid "Number of rows to skip from the top before parsing starts."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__message_unread_counter
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__message_unread_counter
+msgid "Number of unread messages"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__model_id
+msgid "Odoo model that imported rows are matched and written against."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__on_multi_match
+msgid "On Multiple Matches"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__on_no_match
+msgid "On No Match"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template_action__action_type__o2m_upsert
+msgid "One2many Upsert"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_matcher__operator
+msgid "Operator"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_action__sequence
+msgid "Order the action rules are applied in."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__import_file_name
+msgid "Original file name of the uploaded Import File."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_data__conflict_data_id
+msgid ""
+"Other Data line -- in the same document -- that resolved to the same Target "
+"Model record first. Filled by Resolve when this line's state becomes "
+"Conflict."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__policy_template_id
+msgid "Policy Template"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__preview
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_view_form
+msgid "Preview"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_data__state
+msgid ""
+"Processing state of this line. Only 'Draft' is produced by this module -- "
+"the remaining values are set by the matching, preview and apply features "
+"implemented by later modules."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__python_code
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template_action__action_type__python
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_template_view_form
+msgid "Python Code"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__create_vals_code
+msgid ""
+"Python expression that resolves to a dict of values used to create a new Target Model record when On No Match = Create Record. Available variables:\n"
+"  - env, document, time, datetime, dateutil, timezone, float_compare, b64encode, b64decode\n"
+"  - row: dict of the current file row, keyed by column"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_action__vals_code
+msgid ""
+"Python expression that resolves to a dict of values written to the One2many "
+"line found (or created) by Key Code. Used by One2many Upsert. Same available"
+" variables as Value Code."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_matcher__value_code
+msgid ""
+"Python expression that resolves to the value compared against Field Path. Available variables:\n"
+"  - env, document, time, datetime, dateutil, timezone, float_compare, b64encode, b64decode\n"
+"  - row: dict of the current file row, keyed by column\n"
+"  - value: raw value of Column in the current row"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_action__key_code
+msgid ""
+"Python expression that resolves to the value used, together with Relation "
+"Field, to find an existing One2many line to update instead of creating a "
+"duplicate. Used by One2many Upsert. Same available variables as Value Code."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_action__value_code
+msgid ""
+"Python expression that resolves to the value written by Write Field, or added/removed/replaced by Many2many Set. Evaluated identically at Resolve (Preview) and Apply time. Available variables:\n"
+"  - env, document, time, datetime, dateutil, timezone, float_compare, b64encode, b64decode\n"
+"  - row: dict of the current file row, keyed by column\n"
+"  - value: raw value of Column in the current row\n"
+"  - record, target, line: only set while Apply runs -- referencing them fails at Resolve (Preview) time"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_action__python_code
+msgid ""
+"Python statements run directly against the matched record. Used by Python Code, only run at Apply time -- never evaluated for Preview. Available variables:\n"
+"  - env, document, time, datetime, dateutil, timezone, float_compare, b64encode, b64decode\n"
+"  - row: dict of the current file row, keyed by column\n"
+"  - value: raw value of Column in the current row\n"
+"  - record: resolved Target Model record\n"
+"  - target: record resolved from Target Path\n"
+"  - line: the data_import.data line being applied\n"
+"  - result: available for consistency with other code fields, but not read back by Apply"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__date_format
+msgid ""
+"Python strftime() format used to turn a date/datetime cell read from the "
+"source file into text before it is stored as JSON (e.g. '%Y-%m-%d'). Only "
+"used for cells that are an actual date/datetime value (as read by "
+"openpyxl/xlrd); ignored for CSV files, whose cells are already plain text."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__queue_job_id
+msgid "Queue Job"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_data__queue_job_id
+msgid "Queue job that processed this line, if any."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_edit_data_import_row__data
+msgid "Raw JSON object to overwrite the Data line's Data with."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_data__data
+msgid ""
+"Raw row data read from Import File, stored as a JSON object keyed by column "
+"name (or 0-based column index when the Template's No Header Line is "
+"checked)."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_error__reason
+#: model:ir.model.fields,field_description:ssi_data_import.field_ignore_data_import_row__reason
+msgid "Reason"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_data__ignore_reason
+msgid "Reason recorded when this line is ignored instead of applied."
+msgstr ""
+
+#. module: ssi_data_import
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.ignore_data_import_error_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.ignore_data_import_row_view_form
+msgid "Reason..."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__reject_ok
+msgid ""
+"Reject policy\n"
+"\n"
+"* If active user can see and execute 'Reject' button"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__relation_field
+msgid "Relation Field"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template_action__m2m_mode__remove
+msgid "Remove"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template_action__m2m_mode__replace
+msgid "Replace"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_matcher__required
+msgid "Required"
+msgstr ""
+
+#. module: ssi_data_import
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_view_form
+msgid "Resolve"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__resolved_date
+msgid "Resolved Date"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__user_id
+msgid "Responsible"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__activity_user_id
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__restart_approval_ok
+msgid ""
+"Restart approval policy\n"
+"\n"
+"* If active user can see and execute 'Restart Approval' button"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__restart_ok
+msgid ""
+"Restart policy\n"
+"\n"
+"* If active user can see and execute 'Restart' button"
+msgstr ""
+
+#. module: ssi_data_import
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_view_form
+msgid "Retry"
+msgstr ""
+
+#. module: ssi_data_import
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_view_form
+msgid "Retry All"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__reviewer_id
+msgid "Reviewer"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__offset_row
+msgid "Row Offset"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_data__sequence
+msgid "Row sequence from the source file."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__data_ids
+msgid ""
+"Rows read from Import File by Load Data, one record per source row. Rebuilt "
+"(not appended to) every time Load Data runs."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__matcher_ids
+msgid ""
+"Rules used to find the existing Target Model record a file row corresponds "
+"to."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_data__value_hash
+msgid ""
+"SHA-256 fingerprint of every 'before' value in Preview, sorted by Preview "
+"key. Recomputed on every Resolve; meant to be re-checked when this line is "
+"applied, to detect that the Target Model record changed since."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__import_file_hash
+msgid ""
+"SHA-256 hash of Import File's content, computed by Load Data and used to "
+"detect duplicate imports."
+msgstr ""
+
+#. module: ssi_data_import
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.edit_data_import_row_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.ignore_data_import_error_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.ignore_data_import_row_view_form
+msgid "Save"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__sequence
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__sequence
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_matcher__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__sheet_name
+msgid "Sheet Name"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__sheet_selector
+msgid "Sheet Selector"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__skip_empty_lines
+msgid "Skip Empty Lines"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__skip_if_empty
+msgid "Skip If Empty"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__on_no_match__skip
+msgid "Skip Row"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__skip_empty_lines
+msgid "Skip blank rows when parsing the file."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__source_document_id
+msgid "Source Document"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__source_document_model_id
+msgid "Source Document Model"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__source_document_model
+msgid "Source Document Model Technical Name"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__source_document_res_id
+msgid "Source Document Res ID"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_data__state__stale
+msgid "Stale"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__state
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__state
+msgid "State"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__activity_state
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: ssi_data_import
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_template_view_form
+msgid "Target"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__model_id
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__model_id
+msgid "Target Model"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_template.py:0
+#, python-format
+msgid ""
+"Target Model '%s' is a wizard (transient) model and cannot be used as a data"
+" import target."
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_template.py:0
+#, python-format
+msgid ""
+"Target Model '%s' is an abstract model and cannot be used as a data import "
+"target."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__model_name
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__model_name
+msgid "Target Model Technical Name"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__model_id
+msgid "Target Model configured on Template, kept in sync for reference."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__target_path
+msgid "Target Path"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_data.py:0
+#, python-format
+msgid "Target record changed since Resolve; re-run Resolve to continue."
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_data.py:0
+#, python-format
+msgid "Target record no longer exists; re-run Resolve to continue."
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_data.py:0
+#, python-format
+msgid ""
+"Target record was already updated by a Done line on another document (%s)."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__model_name
+msgid ""
+"Technical name of the Target Model configured on Template, kept in sync for "
+"reference."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__model_name
+msgid ""
+"Technical name of the Target Model, kept in sync for use in domains and the "
+"code fields below."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_action__relation_field
+msgid ""
+"Technical name of the field on the One2many/Many2many comodel used together "
+"with Key Code to find an existing line to update instead of creating a "
+"duplicate. Used by One2many Upsert."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template_action__field_name
+msgid ""
+"Technical name of the field written on the resolved Target Path (or on the "
+"matched record when Target Path is empty). Used by Write Field, One2many "
+"Upsert and Many2many Set."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__template_id
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__template_id
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_matcher__template_id
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_view_search
+msgid "Template"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__quotechar
+msgid "Text Qualifier"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_ignore_data_import_error__import_id
+msgid "The Data Import document whose problem lines are ignored."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_edit_data_import_row__data_id
+msgid "The Data line being edited."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_ignore_data_import_row__data_id
+msgid "The Data line being ignored."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_data__import_id
+msgid "The data_import document this line belongs to."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__import_file
+msgid "The source file to parse, in a format matching Template's File Format."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__cancel_queue_job_batch_id
+msgid "To Cancel Queue Job Batch"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__cancel_queue_job_batch_state
+msgid "To Cancel Queue Job Batch State"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__cancel_queue_job_ids
+msgid "To Cancel Queue Jobs"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__done_queue_job_batch_state
+msgid "To Done Queue Job Batch State"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__done_queue_job_batch_id
+msgid "To Done Queue Job Batche"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__done_queue_job_ids
+msgid "To Done Queue Jobs"
+msgstr ""
+
+#. module: ssi_data_import
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_view_search
+msgid "Today"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__num_of_data
+msgid "Total number of Data lines."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__name
+msgid ""
+"Transaction/document number\n"
+"\n"
+"* Unique indentifer of transaction\n"
+"* Leave '/' to automatically generate number\n"
+"* Change '/' into any number/identifier to manually assign number.\n"
+"  Manual number assignment can be done in 'Draft' state\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"* Transaction with number other than '/' can not be deleted."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.ui.menu,name:ssi_data_import.menu_data_import_transaction
+msgid "Transactions"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__file_encoding__utf-16
+msgid "UTF-16"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__file_encoding__utf-16-sig
+msgid "UTF-16 (with BOM)"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__file_encoding__utf-8
+msgid "UTF-8"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__file_encoding__utf-8-sig
+msgid "UTF-8 (with BOM)"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__message_unread
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__message_unread
+msgid "Unread Messages"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__on_multi_match__update_all
+msgid "Update All Matches"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__on_multi_match__first
+msgid "Use First Match"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:res.groups,name:ssi_data_import.data_import_user_group
+msgid "User"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__user_id
+msgid ""
+"User that responsible for document\n"
+"\n"
+"* Create user can be different with responsible user\n"
+"* Automatically filled with user that initiate document creation.\n"
+"  Default responsible can be changed."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__active_approver_user_ids
+msgid "Users that can approve/reject document"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:res.groups,name:ssi_data_import.data_import_validator_group
+msgid "Validator"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__vals_code
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_template_view_form
+msgid "Vals Code"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_action__value_code
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template_matcher__value_code
+#: model_terms:ir.ui.view,arch_db:ssi_data_import.data_import_template_view_form
+msgid "Value Code"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_data__value_hash
+msgid "Value Hash"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:res.groups,name:ssi_data_import.data_import_viewer_group
+msgid "Viewer"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import__website_message_ids
+#: model:ir.model.fields,field_description:ssi_data_import.field_data_import_template__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__website_message_ids
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__file_encoding__iso-8859-1
+msgid "Western (Latin-1 / ISO 8859-1)"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__file_encoding__windows-1252
+msgid "Western (Windows-1252)"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__on_multi_match
+msgid ""
+"What to do with a row when more than one existing Target Model record "
+"satisfies the Matcher rules below: Error stops the import, Use First Match "
+"applies the Action rules to the first match only, Update All Matches applies"
+" them to every match."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import_template__on_no_match
+msgid ""
+"What to do with a row when no existing Target Model record satisfies the "
+"Matcher rules below: Error stops the import, Skip Row ignores the row, "
+"Create Record creates a new record using Create Values Code instead."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields,help:ssi_data_import.field_data_import__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template_action__action_type__write
+msgid "Write Field"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__delimiter__comma
+msgid "comma (,)"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template_matcher__operator__ilike
+msgid "contains"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template_matcher__operator__in
+msgid "in"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__delimiter__pipe
+msgid "pipe (|)"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__delimiter__semicolon
+msgid "semicolon (;)"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__delimiter__space
+msgid "space"
+msgstr ""
+
+#. module: ssi_data_import
+#: model:ir.model.fields.selection,name:ssi_data_import.selection__data_import_template__delimiter__tab
+msgid "tab"
+msgstr ""
