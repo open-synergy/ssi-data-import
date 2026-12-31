@@ -3,6 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import api, fields, models
+from odoo.osv import expression
 from odoo.tools.safe_eval import safe_eval
 
 from .data_import_common import check_dotted_path
@@ -85,6 +86,57 @@ class DataImportTemplateMatcher(models.Model):
         help="If checked, a row with an empty value for Column is "
         "rejected instead of being matched with a partial rule.",
     )
+
+    def name_get(self):
+        """Display a matcher as its template name and field path.
+
+        :return: list of ``(id, display name)`` tuples
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.template_id.name or "/",
+                record.field_path,
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search matchers by template, field path or column.
+
+        Negative operators and an empty ``name`` fall back to the
+        default implementation.
+
+        :param name: text typed in the Many2one field
+        :param args: extra search domain, if any
+        :param operator: comparison operator
+        :param limit: maximum number of records returned
+        :param name_get_uid: user id used for the access rights check
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = expression.OR(
+            [
+                [("template_id.name", operator, name)],
+                [("field_path", operator, name)],
+                [("column", operator, name)],
+            ]
+        )
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     def _resolve_value(self, row):
         """Resolve the value compared against ``field_path`` for ``row``.

@@ -1,6 +1,6 @@
 # Create Data Import Template
 
-> **Module:** ssi_data_import\
+> **Module:** `ssi_data_import`\
 > **Model:** `data_import_template`\
 > **Menu:** Data Import > Configuration > Data Import Templates\
 > **Actor:** user in group `Data Import Template` (`data_import_template_group`)

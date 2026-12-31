@@ -1,6 +1,6 @@
 # View Import History
 
-> **Module:** ssi_data_import\
+> **Module:** `ssi_data_import`\
 > **Model:** `data_import`\
 > **Menu:** none -- contextual action, reached from the Action menu of any record whose
 > model is a Data Import Template's Target Model\

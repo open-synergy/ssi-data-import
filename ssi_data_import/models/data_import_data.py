@@ -5,8 +5,9 @@
 import hashlib
 import json
 
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.osv import expression
 
 
 class DataImportData(models.Model):
@@ -142,6 +143,53 @@ class DataImportData(models.Model):
         "stale",
         "error",
     )
+
+    def name_get(self):
+        """Display a line as its document name and row number.
+
+        :return: list of ``(id, display name)`` tuples
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.import_id.name or "/",
+                _("Row %s") % record.sequence,
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search lines by document name or, for digits, row number.
+
+        Negative operators and an empty ``name`` fall back to the
+        default implementation.
+
+        :param name: text typed in the Many2one field
+        :param args: extra search domain, if any
+        :param operator: comparison operator
+        :param limit: maximum number of records returned
+        :param name_get_uid: user id used for the access rights check
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [("import_id.name", operator, name)]
+        if name.isdecimal():
+            domain = expression.OR([domain, [("sequence", "=", int(name))]])
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     def init(self):
         """Ensure a composite index on the Source Document pointer.
@@ -512,16 +560,21 @@ class DataImportData(models.Model):
         """
         self.ensure_one()
         if self.state not in self._resolvable_states:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Handling a problem Data line
 Database ID: %s
 Problem: Line is in state '%s' and cannot be edited, ignored, or retried
 Solution: Only Draft, Error, No Match, Multi Match, Conflict, Stale lines qualify
-""" % (
-                self.id,
-                self.state,
+"""
+                )
+                % (
+                    self.id,
+                    self.state,
+                )
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     def _check_json_object(self, raw):
         """Validate ``raw`` parses to a JSON object (a dict).
@@ -536,26 +589,34 @@ Solution: Only Draft, Error, No Match, Multi Match, Conflict, Stale lines qualif
         try:
             parsed = json.loads(raw or "")
         except (TypeError, ValueError) as error:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Editing a Data line's raw JSON
 Database ID: %s
 Problem: The text is not valid JSON
 Solution: Fix the JSON syntax and try again
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message)) from error
+            raise UserError(error_message) from error
         if not isinstance(parsed, dict):
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Editing a Data line's raw JSON
 Database ID: %s
 Problem: The JSON must be an object (e.g. {"field": "value"}), not %s
 Solution: Wrap the value in a JSON object keyed by column name
-""" % (
-                self.id,
-                type(parsed).__name__,
+"""
+                )
+                % (
+                    self.id,
+                    type(parsed).__name__,
+                )
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
         return parsed
 
     def _edit_json(self, raw):
@@ -590,12 +651,14 @@ Solution: Wrap the value in a JSON object keyed by column name
             audit trail the feature leaves behind
         """
         if not (reason or "").strip():
-            error_message = """
+            error_message = _(
+                """
 Context: Ignoring a Data line
 Problem: Reason is empty
 Solution: Explain why this line is being ignored before confirming
 """
-            raise UserError(_(error_message))
+            )
+            raise UserError(error_message)
 
     def _ignore(self, reason):
         """Mark this line Ignored with ``reason``.

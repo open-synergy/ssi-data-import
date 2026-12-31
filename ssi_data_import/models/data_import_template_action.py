@@ -7,6 +7,7 @@ import datetime
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.osv import expression
 from odoo.tools.safe_eval import safe_eval
 
 from .data_import_common import check_dotted_path
@@ -193,6 +194,63 @@ class DataImportTemplateAction(models.Model):
         "is empty for the current row, instead of writing an empty "
         "value.",
     )
+
+    def name_get(self):
+        """Display a rule as its template name and what it changes.
+
+        :return: list of ``(id, display name)`` tuples
+        """
+        result = []
+        for record in self:
+            selection = dict(
+                record._fields["action_type"]._description_selection(record.env)
+            )
+            name = "%s - %s" % (
+                record.template_id.name or "/",
+                record.field_name
+                or record.target_path
+                or selection.get(record.action_type),
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search rules by template, field, target path or column.
+
+        Negative operators and an empty ``name`` fall back to the
+        default implementation.
+
+        :param name: text typed in the Many2one field
+        :param args: extra search domain, if any
+        :param operator: comparison operator
+        :param limit: maximum number of records returned
+        :param name_get_uid: user id used for the access rights check
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = expression.OR(
+            [
+                [("template_id.name", operator, name)],
+                [("field_name", operator, name)],
+                [("target_path", operator, name)],
+                [("column", operator, name)],
+            ]
+        )
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     def _resolve_target_record(self, target):
         """Return the record ``target_path`` points to from ``target``.
@@ -381,8 +439,8 @@ class DataImportTemplateAction(models.Model):
         try:
             ast.parse(code, mode=mode)
         except SyntaxError as error:
-            message = "%s has invalid Python syntax: %s" % (field_name, error)
-            raise ValidationError(_(message)) from error
+            message = _("%s has invalid Python syntax: %s") % (field_name, error)
+            raise ValidationError(message) from error
 
     def _apply(self, row, record, line):
         """Apply this rule to ``record`` for ``line``, per ``action_type``.
@@ -447,14 +505,19 @@ class DataImportTemplateAction(models.Model):
         o2m = target[self.field_name]
         matches = o2m.filtered_domain([(self.relation_field, "=", key_value)])
         if len(matches) > 1:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Applying One2many Upsert action
 Problem: Key Code matched %d existing lines on field '%s'
-Solution: Adjust Key Code so it matches at most one line""" % (
-                len(matches),
-                self.field_name,
+Solution: Adjust Key Code so it matches at most one line"""
+                )
+                % (
+                    len(matches),
+                    self.field_name,
+                )
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
         if matches:
             matches.write(vals)
         else:
