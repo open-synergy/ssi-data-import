@@ -285,14 +285,17 @@ class DataImport(models.Model):  # pylint: disable=too-few-public-methods
         """
         for document in self.sudo():
             if not document._check_duplicate_import_file_hash_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Uploading data import file
 Document: %s
 Problem: This file has already been imported by another document
-Solution: Check the existing import or use a different file""" % (
-                    document.name or str(document.id)
+Solution: Check the existing import or use a different file"""
+                    )
+                    % (document.name or str(document.id))
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_duplicate_import_file_hash_condition(self):
         """Return whether ``import_file_hash`` is unique among live docs.
@@ -329,14 +332,17 @@ Solution: Check the existing import or use a different file""" % (
         """
         self.ensure_one()
         if self.state != "draft":
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Loading data import file
 Document: %s
 Problem: Load Data is only allowed while the document is Draft
-Solution: Reset the document to Draft before loading data again""" % (
-                self.name or str(self.id)
+Solution: Reset the document to Draft before loading data again"""
+                )
+                % (self.name or str(self.id))
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     def _load_data(self):
         """Rebuild ``data_ids`` from ``import_file``, idempotently.
@@ -456,15 +462,20 @@ Solution: Reset the document to Draft before loading data again""" % (
         try:
             content_str = file_content.decode(encoding)
         except (LookupError, UnicodeDecodeError) as error:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Loading data import file
 Document: %s
 Problem: The uploaded file could not be decoded using encoding '%s'
-Solution: Check the file matches Template's Encoding, or fix Encoding on the Template""" % (
-                self.name or str(self.id),
-                encoding,
+Solution: Check the file matches Template's Encoding, or fix Encoding on the Template"""
+                )
+                % (
+                    self.name or str(self.id),
+                    encoding,
+                )
             )
-            raise UserError(_(error_message)) from error
+            raise UserError(error_message) from error
         delimiter = template._get_delimiter_character()
         quotechar = template.quotechar or '"'
         lines_io = io.StringIO(content_str)
@@ -487,14 +498,17 @@ Solution: Check the file matches Template's Encoding, or fix Encoding on the Tem
                 io.BytesIO(file_content), read_only=True, data_only=True
             )
         except Exception as error:  # pylint: disable=broad-except
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Loading data import file
 Document: %s
 Problem: The uploaded file could not be read as a valid Excel (.xlsx) file
-Solution: Check the file is not corrupted and matches Template's File Format""" % (
-                self.name or str(self.id)
+Solution: Check the file is not corrupted and matches Template's File Format"""
+                )
+                % (self.name or str(self.id))
             )
-            raise UserError(_(error_message)) from error
+            raise UserError(error_message) from error
         sheet = self._get_xlsx_sheet(workbook, template)
         for row in sheet.iter_rows(values_only=True):
             yield list(row)
@@ -504,9 +518,13 @@ Solution: Check the file is not corrupted and matches Template's File Format""" 
 
         :param workbook: an ``openpyxl`` workbook already loaded
         :param template: the ``data_import_template`` in use
+        :raises UserError: when the sheet named by the Template is
+            not in the workbook
         :return: an ``openpyxl`` worksheet
         """
         if template.sheet_selector == "name" and template.sheet_name:
+            if template.sheet_name not in workbook.sheetnames:
+                self._raise_sheet_not_found(template, workbook.sheetnames)
             return workbook[template.sheet_name]
         return workbook.active
 
@@ -528,14 +546,17 @@ Solution: Check the file is not corrupted and matches Template's File Format""" 
         try:
             workbook = xlrd.open_workbook(file_contents=file_content)
         except Exception as error:  # pylint: disable=broad-except
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Loading data import file
 Document: %s
 Problem: The uploaded file could not be read as a valid Excel (.xls) file
-Solution: Check the file is not corrupted and matches Template's File Format""" % (
-                self.name or str(self.id)
+Solution: Check the file is not corrupted and matches Template's File Format"""
+                )
+                % (self.name or str(self.id))
             )
-            raise UserError(_(error_message)) from error
+            raise UserError(error_message) from error
         sheet = self._get_xls_sheet(workbook, template)
         for row_index in range(sheet.nrows):
             row = []
@@ -552,11 +573,38 @@ Solution: Check the file is not corrupted and matches Template's File Format""" 
 
         :param workbook: an ``xlrd`` workbook already opened
         :param template: the ``data_import_template`` in use
+        :raises UserError: when the sheet named by the Template is
+            not in the workbook
         :return: an ``xlrd`` sheet
         """
         if template.sheet_selector == "name" and template.sheet_name:
+            if template.sheet_name not in workbook.sheet_names():
+                self._raise_sheet_not_found(template, workbook.sheet_names())
             return workbook.sheet_by_name(template.sheet_name)
         return workbook.sheet_by_index(0)
+
+    def _raise_sheet_not_found(self, template, sheet_names):
+        """Raise the error for a Sheet Name missing from the file.
+
+        :param template: the ``data_import_template`` in use
+        :param sheet_names: names of the sheets found in the file
+        :raises UserError: always
+        """
+        error_message = (
+            _(
+                """
+Context: Loading data import file
+Document: %s
+Problem: Sheet '%s' is not in the uploaded file, which only has: %s
+Solution: Rename the sheet in the file or change Sheet Name on the Template"""
+            )
+            % (
+                self.name or str(self.id),
+                template.sheet_name,
+                ", ".join(sheet_names),
+            )
+        )
+        raise UserError(error_message)
 
     def action_resolve(self):
         """Read-only, idempotent (re-)resolution of every Data line.
@@ -585,14 +633,17 @@ Solution: Check the file is not corrupted and matches Template's File Format""" 
         """
         self.ensure_one()
         if self.state != "draft":
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Resolving data import
 Document: %s
 Problem: Resolve is only allowed while the document is Draft
-Solution: Reset the document to Draft before running Resolve again""" % (
-                self.name or str(self.id)
+Solution: Reset the document to Draft before running Resolve again"""
+                )
+                % (self.name or str(self.id))
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     def _resolve(self):
         """Re-resolve every eligible Data line, then flag conflicts.
@@ -666,15 +717,20 @@ Solution: Reset the document to Draft before running Resolve again""" % (
         self.ensure_one()
         conflict_lines = self.data_ids.filtered(lambda d: d.state == "conflict")
         if conflict_lines:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Confirm data import
 Document: %s
 Problem: %d Data line(s) are still in Conflict
-Solution: Review the Conflict lines in the Import Data tab and re-run Resolve""" % (
-                self.name or str(self.id),
-                len(conflict_lines),
+Solution: Review the Conflict lines in the Import Data tab and re-run Resolve"""
+                )
+                % (
+                    self.name or str(self.id),
+                    len(conflict_lines),
+                )
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     @ssi_decorator.post_queue_done_action()
     def _10_enqueue_data_apply_jobs(self):
@@ -776,15 +832,18 @@ Solution: Review the Conflict lines in the Import Data tab and re-run Resolve"""
         """
         self.ensure_one()
         if self.state != "queue_done":
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Handling problem Data lines in bulk
 Document: %s
 Problem: Bulk Retry/Ignore is only allowed while the document is Queue To Done
 Solution: Wait for the document to reach Queue To Done, then retry/ignore again
-""" % (
-                self.name or str(self.id),
+"""
+                )
+                % (self.name or str(self.id),)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     def action_retry_all_problem_data(self):
         """Retry every problem Data line of this document.

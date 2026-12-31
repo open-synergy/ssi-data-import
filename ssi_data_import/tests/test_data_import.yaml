@@ -102,3 +102,63 @@ scenarios:
         as_user: "base.user_admin"
         expect_error:
           type: "UserError"
+
+  - name: "Data Line Display Name And Name Search"
+    steps:
+      - step: "Get res.partner model"
+        action: "ref"
+        xml_id: "base.model_res_partner"
+        save_as: "partner_model"
+      - step: "Create template"
+        action: "create"
+        model: "data_import_template"
+        save_as: "template"
+        values:
+          name: "Display Data Template"
+          code: "/"
+          model_id: "REC: partner_model.id"
+      - step: "Create data_import with an explicit document number"
+        action: "create"
+        model: "data_import"
+        save_as: "document"
+        values:
+          name: "DIMP-DISPLAY-001"
+          template_id: "REC: template.id"
+      - step: "Create a data line"
+        action: "create"
+        model: "data_import.data"
+        save_as: "line"
+        values:
+          import_id: "REC: document.id"
+          sequence: 7
+      - step: "Assert display name is document name and row number"
+        action: "assert"
+        target: "line"
+        asserts:
+          display_name:
+            type: "value"
+            expected: "DIMP-DISPLAY-001 - Row 7"
+      - step: "Name search on the document name finds the line"
+        action: "search"
+        model: "data_import"
+        domain:
+          - ["id", "=", "REC: document.id"]
+          - ["data_ids", "ilike", "DIMP-DISPLAY"]
+        save_as: "found_by_document_name"
+        expect_count: 1
+      - step: "Name search on the row number finds the line"
+        action: "search"
+        model: "data_import"
+        domain:
+          - ["id", "=", "REC: document.id"]
+          - ["data_ids", "ilike", "7"]
+        save_as: "found_by_row_number"
+        expect_count: 1
+      - step: "Name search on a foreign text finds nothing"
+        action: "search"
+        model: "data_import"
+        domain:
+          - ["id", "=", "REC: document.id"]
+          - ["data_ids", "ilike", "no-such-line-text"]
+        save_as: "found_by_foreign_text"
+        expect_count: 0

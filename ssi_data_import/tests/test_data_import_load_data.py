@@ -7,6 +7,7 @@ import io
 import json
 
 import openpyxl
+import xlwt
 from odoo_yaml_test import YamlTransactionCase
 
 from odoo.exceptions import UserError
@@ -39,15 +40,18 @@ class TestDataImportLoadData(YamlTransactionCase):
             }
         )
 
-    def _build_xlsx_base64(self, header, rows):
+    def _build_xlsx_base64(self, header, rows, title=None):
         """Build an in-memory ``.xlsx`` file and return it base64-encoded.
 
         :param header: list of header cell values, or ``None`` to skip
         :param rows: list of row (list of cell values)
+        :param title: name of the sheet, openpyxl's default if ``None``
         :return: base64-encoded bytes of the built ``.xlsx`` file
         """
         workbook = openpyxl.Workbook()
         sheet = workbook.active
+        if title:
+            sheet.title = title
         if header is not None:
             sheet.append(header)
         for row in rows:
@@ -55,6 +59,32 @@ class TestDataImportLoadData(YamlTransactionCase):
         buffer = io.BytesIO()
         workbook.save(buffer)
         return base64.b64encode(buffer.getvalue())
+
+    def _build_xls_base64(self, header, rows):
+        """Build an in-memory ``.xls`` file and return it base64-encoded.
+
+        :param header: list of header cell values
+        :param rows: list of row (list of cell values)
+        :return: base64-encoded bytes of the built ``.xls`` file
+        """
+        workbook = xlwt.Workbook()
+        sheet = workbook.add_sheet("Sheet1")
+        for row_index, row in enumerate([header] + rows):
+            for col_index, value in enumerate(row):
+                sheet.write(row_index, col_index, value)
+        buffer = io.BytesIO()
+        workbook.save(buffer)
+        return base64.b64encode(buffer.getvalue())
+
+    def _assert_missing_sheet_error(self, document):
+        """Assert Load Data names the wanted and the existing sheets.
+
+        :param document: ``data_import`` record to load
+        """
+        with self.assertRaises(UserError) as capture:
+            document.action_load_data()
+        self.assertIn("invoice_bill", str(capture.exception))
+        self.assertIn("Sheet1", str(capture.exception))
 
     def _create_document(self, file_b64):
         """Create a ``data_import`` document carrying ``file_b64``.
@@ -119,3 +149,33 @@ class TestDataImportLoadData(YamlTransactionCase):
         with self.assertRaises(UserError) as capture:
             document.action_load_data()
         self.assertIn("Context:", str(capture.exception))
+
+    def test_load_data_missing_sheet_xlsx_raises_user_error(self):
+        """A missing Sheet Name in ``.xlsx`` raises a ``UserError``.
+
+        P10/L-09..L-11: the fixture is an in-memory ``.xlsx`` file,
+        which cannot be built inside an ``EVAL:`` expression.
+        """
+        self.template.write({"sheet_selector": "name", "sheet_name": "invoice_bill"})
+        file_b64 = self._build_xlsx_base64(["Name"], [["Toko A"]], title="Sheet1")
+        document = self._create_document(file_b64)
+
+        self._assert_missing_sheet_error(document)
+
+    def test_load_data_missing_sheet_xls_raises_user_error(self):
+        """A missing Sheet Name in ``.xls`` raises a ``UserError``.
+
+        P10/L-09..L-11: the fixture is an in-memory ``.xls`` file,
+        which cannot be built inside an ``EVAL:`` expression.
+        """
+        self.template.write(
+            {
+                "file_format": "xls",
+                "sheet_selector": "name",
+                "sheet_name": "invoice_bill",
+            }
+        )
+        file_b64 = self._build_xls_base64(["Name"], [["Toko A"]])
+        document = self._create_document(file_b64)
+
+        self._assert_missing_sheet_error(document)

@@ -166,3 +166,109 @@ scenarios:
           type: "ValueError"
         values:
           file_format: "pdf"
+
+  - name: "Matcher Display Name And Name Search"
+    steps:
+      - step: "Get res.partner model"
+        action: "ref"
+        xml_id: "base.model_res_partner"
+        save_as: "partner_model"
+      - step: "Create template"
+        action: "create"
+        model: "data_import_template"
+        save_as: "template"
+        values:
+          name: "Display Matcher Template"
+          code: "/"
+          model_id: "REC: partner_model.id"
+      - step: "Create matcher on vat"
+        action: "create"
+        model: "data_import_template.matcher"
+        save_as: "matcher"
+        values:
+          template_id: "REC: template.id"
+          field_path: "vat"
+          column: "Tax ID Column"
+      - step: "Assert display name is template name and field path"
+        action: "assert"
+        target: "matcher"
+        asserts:
+          display_name:
+            type: "value"
+            expected: "Display Matcher Template - vat"
+      - step: "Name search on the field path finds the matcher"
+        action: "search"
+        model: "data_import_template"
+        domain:
+          - ["id", "=", "REC: template.id"]
+          - ["matcher_ids", "ilike", "vat"]
+        save_as: "found_by_field_path"
+        expect_count: 1
+      - step: "Name search on a foreign text finds nothing"
+        action: "search"
+        model: "data_import_template"
+        domain:
+          - ["id", "=", "REC: template.id"]
+          - ["matcher_ids", "ilike", "no-such-matcher-text"]
+        save_as: "found_by_foreign_text"
+        expect_count: 0
+
+  - name: "Action Display Name And Name Search"
+    steps:
+      - step: "Get res.partner model"
+        action: "ref"
+        xml_id: "base.model_res_partner"
+        save_as: "partner_model"
+      - step: "Create template"
+        action: "create"
+        model: "data_import_template"
+        save_as: "template"
+        values:
+          name: "Display Action Template"
+          code: "/"
+          model_id: "REC: partner_model.id"
+      - step: "Create write action"
+        action: "create"
+        model: "data_import_template.action"
+        save_as: "write_action"
+        values:
+          template_id: "REC: template.id"
+          action_type: "write"
+          field_name: "comment"
+      - step: "Create python action without field name and target path"
+        action: "create"
+        model: "data_import_template.action"
+        save_as: "python_action"
+        values:
+          template_id: "REC: template.id"
+          action_type: "python"
+      - step: "Assert display name uses the field name"
+        action: "assert"
+        target: "write_action"
+        asserts:
+          display_name:
+            type: "value"
+            expected: "Display Action Template - comment"
+      - step: "Assert display name falls back to the action type label"
+        action: "assert"
+        target: "python_action"
+        asserts:
+          display_name:
+            type: "value"
+            expected: "Display Action Template - Python Code"
+      - step: "Name search on the template name finds the actions"
+        action: "search"
+        model: "data_import_template"
+        domain:
+          - ["id", "=", "REC: template.id"]
+          - ["action_ids", "ilike", "Display Action Template"]
+        save_as: "found_by_template_name"
+        expect_count: 1
+      - step: "Name search on a foreign text finds nothing"
+        action: "search"
+        model: "data_import_template"
+        domain:
+          - ["id", "=", "REC: template.id"]
+          - ["action_ids", "ilike", "no-such-action-text"]
+        save_as: "found_by_foreign_text"
+        expect_count: 0

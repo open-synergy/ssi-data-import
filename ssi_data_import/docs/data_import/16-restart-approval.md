@@ -1,6 +1,6 @@
 # Restart Approval Process — Data Import
 
-> **Module:** ssi_data_import\
+> **Module:** `ssi_data_import`\
 > **Model:** `data_import`\
 > **Menu:** Data Import > Transactions > Data Imports\
 > **Actor:** user in group `Data Import - Validator` (`data_import_validator_group`)\

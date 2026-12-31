@@ -1,6 +1,6 @@
 # Reload Template Policy — Data Import
 
-> **Module:** ssi_data_import\
+> **Module:** `ssi_data_import`\
 > **Model:** `data_import`\
 > **Menu:** Data Import > Transactions > Data Imports\
 > **Actor:** administrator in group `Settings / Technical Settings` (`base.group_system`)\
