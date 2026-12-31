@@ -14,6 +14,158 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_template_action.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Applying One2many Upsert action\n"
+"Problem: Key Code matched %d existing lines on field '%s'\n"
+"Solution: Adjust Key Code so it matches at most one line"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm data import\n"
+"Document: %s\n"
+"Problem: %d Data line(s) are still in Conflict\n"
+"Solution: Review the Conflict lines in the Import Data tab and re-run Resolve"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_data.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Editing a Data line's raw JSON\n"
+"Database ID: %s\n"
+"Problem: The JSON must be an object (e.g. {\"field\": \"value\"}), not %s\n"
+"Solution: Wrap the value in a JSON object keyed by column name\n"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_data.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Editing a Data line's raw JSON\n"
+"Database ID: %s\n"
+"Problem: The text is not valid JSON\n"
+"Solution: Fix the JSON syntax and try again\n"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_data.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Handling a problem Data line\n"
+"Database ID: %s\n"
+"Problem: Line is in state '%s' and cannot be edited, ignored, or retried\n"
+"Solution: Only Draft, Error, No Match, Multi Match, Conflict, Stale lines qualify\n"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Handling problem Data lines in bulk\n"
+"Document: %s\n"
+"Problem: Bulk Retry/Ignore is only allowed while the document is Queue To Done\n"
+"Solution: Wait for the document to reach Queue To Done, then retry/ignore again\n"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_data.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Ignoring a Data line\n"
+"Problem: Reason is empty\n"
+"Solution: Explain why this line is being ignored before confirming\n"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Loading data import file\n"
+"Document: %s\n"
+"Problem: Load Data is only allowed while the document is Draft\n"
+"Solution: Reset the document to Draft before loading data again"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Loading data import file\n"
+"Document: %s\n"
+"Problem: Sheet '%s' is not in the uploaded file, which only has: %s\n"
+"Solution: Rename the sheet in the file or change Sheet Name on the Template"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Loading data import file\n"
+"Document: %s\n"
+"Problem: The uploaded file could not be decoded using encoding '%s'\n"
+"Solution: Check the file matches Template's Encoding, or fix Encoding on the Template"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Loading data import file\n"
+"Document: %s\n"
+"Problem: The uploaded file could not be read as a valid Excel (.xls) file\n"
+"Solution: Check the file is not corrupted and matches Template's File Format"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Loading data import file\n"
+"Document: %s\n"
+"Problem: The uploaded file could not be read as a valid Excel (.xlsx) file\n"
+"Solution: Check the file is not corrupted and matches Template's File Format"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Resolving data import\n"
+"Document: %s\n"
+"Problem: Resolve is only allowed while the document is Draft\n"
+"Solution: Reset the document to Draft before running Resolve again"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Uploading data import file\n"
+"Document: %s\n"
+"Problem: This file has already been imported by another document\n"
+"Solution: Check the existing import or use a different file"
+msgstr ""
+
+#. module: ssi_data_import
 #: model:ir.model.fields,field_description:ssi_data_import.field_data_import__num_of_conflict
 msgid "# Conflict"
 msgstr ""
@@ -89,6 +241,12 @@ msgstr ""
 msgid ""
 "%(field_label)s: segment '%(segment)s' on model '%(model)s' is not a "
 "relational field, so the path cannot continue further."
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_template_action.py:0
+#, python-format
+msgid "%s has invalid Python syntax: %s"
 msgstr ""
 
 #. module: ssi_data_import
@@ -1461,6 +1619,12 @@ msgstr ""
 #. module: ssi_data_import
 #: model:ir.model.fields,field_description:ssi_data_import.field_data_import__reviewer_id
 msgid "Reviewer"
+msgstr ""
+
+#. module: ssi_data_import
+#: code:addons/ssi_data_import/models/data_import_data.py:0
+#, python-format
+msgid "Row %s"
 msgstr ""
 
 #. module: ssi_data_import
