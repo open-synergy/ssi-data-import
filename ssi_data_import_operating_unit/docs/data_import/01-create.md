@@ -1,6 +1,6 @@
 # Create Data Import
 
-> **Module:** ssi_data_import_operating_unit
+> **Module:** `ssi_data_import_operating_unit`
 >
 > **Extends:** ssi_data_import — model `data_import`, aksi `01-create`
 
